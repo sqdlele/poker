@@ -257,8 +257,10 @@ function nextToAct(startFrom) {
 }
 
 function allBetsEqualOrFolded() {
+  // Учитываем только ставки живых игроков с чипсами
   const bets = [];
-  for (const p of table.seats) if (p && !p.folded) bets.push(p.bet);
+  for (const p of table.seats)
+    if (p && !p.folded && p.chips > 0) bets.push(p.bet);
   if (bets.length <= 1) return true;
   return bets.every(b => b === bets[0]);
 }
@@ -349,10 +351,19 @@ function applyAction(seat, action, amount = 0) {
     player.chips -= pay; player.bet += pay; table.pot += pay;
   } else if (action === 'bet') {
     const minBet = Math.max(BIG_BLIND, table.currentBet || BIG_BLIND);
-    const betAmt = Math.min(Math.max(minBet, amount || minBet), player.chips + player.bet);
-    const toPut = betAmt - player.bet;
+    let betAmt = Number(amount) || minBet;
+    betAmt = Math.max(minBet, betAmt);
+    let maxPossible = player.chips + player.bet;
+    let realBet = Math.min(betAmt, maxPossible);
+    let toPut = realBet - player.bet;
     if (toPut <= 0) return;
-    player.chips -= toPut; player.bet += toPut; table.pot += toPut; table.currentBet = player.bet;
+    player.chips -= toPut;
+    player.bet += toPut;
+    table.pot += toPut;
+    // только если ставка увеличила текущий уровень ставок - обновить currentBet
+    if (player.bet > table.currentBet) {
+      table.currentBet = player.bet;
+    }
   }
 
   const order = seatOrderFrom((seat + 1) % 4);
