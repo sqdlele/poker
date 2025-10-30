@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Покер</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body class="bg-dark text-light">
+    <div class="container py-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h4 class="m-0">Покер против ботов</h4>
+        <div id="playerInfo" class="small text-secondary"></div>
+      </div>
+
+      <div class="table-wrapper mx-auto">
+        <div class="poker-table position-relative">
+          <div class="community-cards" id="community"></div>
+          <div class="pot text-warning" id="pot">Банк: 0</div>
+          <div id="winnerAnnounce" class="winner-announcement" style="display:none"></div>
+          <div id="btnNextHandWrap" style="display:none;position:absolute;left:50%;top:77%;transform:translate(-50%,0);z-index:15;">
+            <button id="btnNextHand" class="btn btn-lg btn-success px-5 py-2 fs-3">Следующая раздача</button>
+          </div>
+          <div class="seat seat-top" id="seat-2"></div>
+          <div class="seat seat-left" id="seat-3"></div>
+          <div class="seat seat-right" id="seat-1"></div>
+          <div class="seat seat-bottom" id="seat-0"></div>
+        </div>
+      </div>
+
+      <div class="controls mt-3 d-flex gap-2 justify-content-center">
+        <button class="btn btn-outline-warning" id="btnFold">Пас</button>
+        <button class="btn btn-outline-info" id="btnCheck">Чек</button>
+        <button class="btn btn-outline-primary" id="btnCall">Колл</button>
+        <div class="input-group input-group-sm control-bet" style="max-width: 200px;">
+          <input type="number" class="form-control" id="betAmt" placeholder="Ставка" min="20" step="10" value="40">
+          <button class="btn btn-success" id="btnBet">Сделать ставку</button>
+        </div>
+      </div>
+      <div class="text-center mt-2 small"><span id="phase">Фаза: -</span> | Текущая ставка: <span id="curBet">0</span></div>
+    </div>
+
+    <div class="modal show" id="regModal" tabindex="-1" style="display:block; background: rgba(0,0,0,0.65);">
+      <div class="modal-dialog">
+        <div class="modal-content bg-secondary text-light">
+          <div class="modal-header">
+            <h5 class="modal-title">Регистрация</h5>
+          </div>
+          <div class="modal-body">
+            <label class="form-label">Ваше имя</label>
+            <input type="text" id="playerName" class="form-control" placeholder="Введите имя" maxlength="20">
+            <div class="form-text text-light">Начальный депозит: 2000</div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-light" id="btnRegister">Играть</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/client.js"></script>
+  </body>
+  </html>
+
+

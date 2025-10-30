@@ -1,0 +1,126 @@
+:root {
+  --table-green: #0a5d3c;
+  --table-edge: #083f2a;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100vw;
+  min-height: 100vh;
+  padding: 0;
+}
+
+.table-wrapper {
+  width: 96vw;
+  max-width: 1400px;
+  height: auto;
+  margin: 0 auto !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poker-table {
+  width: 100%;
+  max-width: 96vw;
+  height: auto;
+  aspect-ratio: 2.2/1;
+  background: radial-gradient(ellipse at center, var(--table-green) 0%, var(--table-edge) 70%);
+  border: 14px solid #3a1e11;
+  border-radius: 50% / 32%;
+  box-shadow: 0 14px 48px rgba(0,0,0,0.6) inset, 0 13px 44px rgba(0,0,0,0.5);
+  margin: 0 auto;
+  position: relative;
+}
+
+.community-cards {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 8px;
+}
+
+.card {
+  width: 52px;
+  height: 72px;
+  background: #fafafa;
+  border-radius: 6px;
+  border: 2px solid #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #111;
+  font-weight: 700;
+}
+
+.card.red { color: #b30000; }
+
+.pot {
+  position: absolute;
+  top: 58%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.seat {
+  position: absolute;
+  width: 21vw;
+  text-align: center;
+  min-height: 90px;
+}
+
+.seat .name { font-weight: 600; }
+.seat .chips { color: #ffc107; }
+.seat .cards { display: flex; justify-content: center; gap: 6px; margin-top: 6px; }
+.seat .bet { color: #61dafb; font-size: 0.9rem; }
+
+.seat-bottom { bottom: 7.5%; left: 50%; transform: translateX(-50%); }
+.seat-top { top: 7.5%; left: 50%; transform: translateX(-50%); }
+.seat-left { left: 7%; top: 48%; transform: translateY(-50%); }
+.seat-right { right: 7%; top: 48%; transform: translateY(-50%); }
+
+.winner-announcement {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%,-50%);
+  font-size: 1.5vw;
+  background: rgba(47,46,20, 0.91);
+  color: gold;
+  z-index: 10;
+  padding: 1vw 3vw;
+  border-radius: 30px;
+  border: 2px solid #ffe577;
+  font-weight: 700;
+  box-shadow: 0 0 7px #cdad09cc;
+  pointer-events: none;
+  text-shadow: 0 1px 5px #d9c358, 0 1px 4px #000;
+  transition: opacity 0.6s;
+  opacity: 1;
+}
+.winner-announcement.hide {
+  opacity: 0;
+}
+
+.controls { pointer-events: auto; }
+.control-bet input { max-width: 110px; }
+
+.dealer-btn {
+  display: inline-block;
+  background: #fff;
+  color: #000;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  font-weight: 700;
+  font-size: 12px;
+  font-family: inherit;
+}
+
+
